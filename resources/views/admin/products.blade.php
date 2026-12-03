@@ -23,7 +23,7 @@
             <div style="width:52px;height:42px;border-radius:6px;overflow:hidden;background:var(--dark4)">
               @if($product->primary_image)
                 <img src="{{ str_starts_with($product->primary_image,'http') ? $product->primary_image : Storage::url($product->primary_image) }}"
-                     style="width:100%;height:100%;object-fit:cover" loading="lazy">
+                     style="width:100%;height:100%;object-fit:contain;padding:2px" loading="lazy">
               @endif
             </div>
           </td>

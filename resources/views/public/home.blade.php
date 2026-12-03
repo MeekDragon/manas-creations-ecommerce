@@ -180,9 +180,9 @@ html { scroll-behavior: smooth; }
 .product-card:hover{transform:translateY(-6px) scale(1.01);border-color:var(--apple-glass-border-gold)}
 .product-card:hover::after{opacity:.8}
 .product-card:active{transform:translateY(-2px) scale(0.985)}
-.product-img-wrap{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--dark3)}
-.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.product-card:hover .product-img-wrap img{transform:scale(1.05)}
+.product-img-wrap{width:100%;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(201,168,76,0.08),var(--dark3));padding:10px;display:flex;align-items:center;justify-content:center}
+.product-img-wrap img{width:100%;height:100%;object-fit:contain;border-radius:10px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.product-card:hover .product-img-wrap img{transform:scale(1.04)}
 .product-img-placeholder{width:100%;aspect-ratio:4/3;background:var(--dark3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-dim)}
 .product-body{padding:18px 20px 20px;position:relative;z-index:1}
 .product-badge{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block}
@@ -332,11 +332,11 @@ dialog#product-dialog::backdrop {
 .modal-close{cursor:pointer;color:var(--text-muted);font-size:18px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--apple-glass-pill);border:1px solid var(--apple-glass-border);transition:all .25s ease}
 .modal-close:hover{color:var(--gold);border-color:var(--apple-glass-border-gold);transform:rotate(90deg)}
 .modal-actions{display:flex;gap:12px;margin-top:20px}
-.product-modal-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:20px;background:var(--dark3);display:block}
-.product-modal-img-new{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--dark3);border:1px solid var(--apple-glass-border);box-shadow:0 12px 32px rgba(0,0,0,0.22);display:block;transition:opacity .22s ease, transform .35s cubic-bezier(.22,1,.36,1)}
+.product-modal-img{width:100%;aspect-ratio:16/9;object-fit:contain;padding:8px;border-radius:12px;margin-bottom:20px;background:var(--dark3);display:block}
+.product-modal-img-new{width:100%;aspect-ratio:1/1;object-fit:contain;padding:10px;border-radius:14px;background:radial-gradient(circle at 50% 45%,rgba(201,168,76,0.08),var(--dark3));border:1px solid var(--apple-glass-border);box-shadow:0 12px 32px rgba(0,0,0,0.22);display:block;transition:opacity .22s ease, transform .35s cubic-bezier(.22,1,.36,1)}
 .product-modal-img-new.img-switching{opacity:.35;transform:scale(0.97)}
 .product-modal-thumbs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto}
-.product-modal-thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:border-color .2s, transform .2s}
+.product-modal-thumb{width:64px;height:64px;object-fit:contain;padding:3px;background:var(--dark3);border-radius:10px;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:border-color .2s, transform .2s}
 .product-modal-thumb:hover{transform:scale(1.04)}
 .product-modal-thumb.active{border-color:var(--gold)}
 .modal-price-wrap { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
@@ -350,7 +350,7 @@ dialog#product-dialog::backdrop {
 .suggestions-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; }
 .suggestion-card { background:var(--apple-glass-pill); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-radius:12px; overflow:hidden; border:1px solid var(--apple-glass-border); cursor:pointer; display:flex; flex-direction:column; transition:var(--tr); }
 .suggestion-card:hover { border-color:var(--gold); transform:translateY(-3px); }
-.suggestion-img { width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--dark2); }
+.suggestion-img { width:100%; aspect-ratio:4/3; object-fit:contain; padding:6px; background:var(--dark3); }
 .suggestion-info { padding:10px; }
 .suggestion-name { font-size:13px; font-weight:600; line-height:1.2; margin-bottom:4px; }
 .suggestion-price { font-size:12px; color:var(--text); font-weight:600; }

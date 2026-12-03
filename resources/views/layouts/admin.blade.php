@@ -100,8 +100,8 @@ input,textarea,select{font-family:inherit}
 .img-upload-area{border:2px dashed var(--glass-border);border-radius:10px;padding:28px;text-align:center;cursor:pointer;transition:var(--tr);position:relative}
 .img-upload-area:hover{border-color:var(--gold);background:rgba(201,168,76,.04)}
 .img-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:14px}
-.img-preview-item{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--glass-border)}
-.img-preview-item img{width:100%;height:100%;object-fit:cover}
+.img-preview-item{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--glass-border);background:var(--dark4)}
+.img-preview-item img{width:100%;height:100%;object-fit:contain;padding:4px}
 .del-img{position:absolute;top:4px;right:4px;width:22px;height:22px;background:rgba(226,75,74,.85);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;cursor:pointer;border:none}
 .upload-progress{margin-top:12px;font-size:12px;color:var(--gold);text-align:center}
 .field-error{font-size:12px;color:#E24B4A;margin-top:2px}
