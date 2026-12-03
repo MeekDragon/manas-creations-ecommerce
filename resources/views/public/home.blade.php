@@ -19,6 +19,27 @@
   box-shadow: 0 0 12px rgba(201, 168, 76, 0.55);
 }
 
+/* ── TOP PROGRESSIVE BLUR VEIL (Apple Frosted Header Backdrop) ── */
+#top-blur-veil {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 98px;
+  z-index: 950;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, rgba(var(--dark-rgb), 0.88) 0%, rgba(var(--dark-rgb), 0.7) 58%, rgba(var(--dark-rgb), 0.2) 86%, transparent 100%);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  transition: opacity 0.32s ease;
+}
+#top-blur-veil.active {
+  opacity: 1;
+}
+
 /* ── NAV (Apple Liquid Glass) ── */
 #nav {
   position: fixed;
@@ -73,11 +94,13 @@
 @keyframes navShimmerLine{0%{left:-100%}100%{left:100%}}
 
 /* Logo */
-.nav-logo{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;letter-spacing:.4px;position:relative;display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
-.nav-logo-icon{width:38px;height:38px;border-radius:11px;background:#080604;border:1px solid rgba(201,168,76,0.45);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 16px rgba(201,168,76,.28), inset 0 1px 0 rgba(255,255,255,0.2);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;flex-shrink:0}
-.nav-logo:hover .nav-logo-icon{transform:rotate(-6deg) scale(1.08);box-shadow:0 8px 24px rgba(201,168,76,.48)}
-.nav-logo-text{white-space:nowrap;background:linear-gradient(135deg,var(--gold),var(--gold-light),var(--text),var(--gold));background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:logoShimmer 5s ease-in-out infinite}
-.nav-logo-text span{-webkit-text-fill-color:var(--text);font-weight:400;font-size:19px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;letter-spacing:.4px;position:relative;display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+.nav-logo-icon{width:38px;height:38px;border-radius:11px;background:#080604;border:1.5px solid rgba(201,168,76,0.7);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 16px rgba(201,168,76,.35), inset 0 1px 0 rgba(255,255,255,0.24);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;flex-shrink:0}
+.nav-logo:hover .nav-logo-icon{transform:rotate(-6deg) scale(1.08);box-shadow:0 8px 24px rgba(201,168,76,.55)}
+.nav-logo-text{white-space:nowrap;font-weight:900;letter-spacing:.3px;background:linear-gradient(125deg,#FFF3CF 0%,#E8C97A 40%,#C9A84C 75%,#FFF3CF 100%);background-size:220% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:logoShimmer 5s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.35))}
+.nav-logo-text span{-webkit-text-fill-color:#F7F4EC;font-weight:700;font-size:20px;letter-spacing:.2px}
+:root.light-mode .nav-logo-text{background:linear-gradient(125deg,#7A520B 0%,#C29028 45%,#694408 85%,#B5821E 100%);background-size:220% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 1px 0 rgba(255,255,255,0.75))}
+:root.light-mode .nav-logo-text span{-webkit-text-fill-color:#181511;font-weight:700}
 @keyframes logoShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
 /* Nav Links */
@@ -147,7 +170,7 @@ html { scroll-behavior: smooth; }
 .divider{width:60px;height:2px;background:linear-gradient(to right,var(--gold),transparent);margin:20px auto 0}
 
 /* ── CATEGORIES (Apple Frosted Glass Ribbon) ── */
-#categories{position:sticky;top:82px;z-index:90;background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);padding:16px 5%;border-top:1px solid var(--apple-glass-border);border-bottom:1px solid var(--apple-glass-border);box-shadow:0 8px 28px rgba(0,0,0,0.12), var(--apple-specular)}
+#categories{position:sticky;top:76px;z-index:960;background:rgba(var(--dark-rgb),0.78);backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);padding:14px 5%;border-top:1px solid var(--apple-glass-border);border-bottom:1px solid var(--apple-glass-border);box-shadow:0 8px 28px rgba(0,0,0,0.12), var(--apple-specular)}
 .cat-list{display:flex;gap:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .cat-list::-webkit-scrollbar{display:none}
 .cat-pill{flex-shrink:0;padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;border:1px solid var(--apple-glass-border);background:var(--apple-glass-pill);box-shadow:var(--apple-specular);color:var(--text-muted);transition:all .28s cubic-bezier(.22,1,.36,1);cursor:pointer}
@@ -414,6 +437,9 @@ dialog#product-dialog::backdrop {
 }
 
 @media(max-width:768px){
+  #top-blur-veil {
+    height: 86px;
+  }
   #nav {
     padding: 12px 16px;
   }
@@ -422,7 +448,7 @@ dialog#product-dialog::backdrop {
     width: 94%;
   }
   #categories {
-    top: 70px;
+    top: 68px;
     padding: 12px 5%;
   }
   .modal-detailed-grid {
@@ -483,6 +509,7 @@ dialog#product-dialog::backdrop {
 @section('content')
 
 <div id="scroll-progress" aria-hidden="true"></div>
+<div id="top-blur-veil" aria-hidden="true"></div>
 
 @auth
   @if(!Auth::user()->hasVerifiedEmail())
@@ -775,13 +802,19 @@ window.AUTH_USER = AUTH_USER;
 
 // ── Nav scroll effect ──
 const nav = document.getElementById('nav');
+const topBlurVeil = document.getElementById('top-blur-veil');
 const sections = document.querySelectorAll('section[id], #hero');
 const navLinks = document.querySelectorAll('.nav-links a, .nav-mobile-drawer > a');
 
 window.addEventListener('scroll', () => {
-  // Shrink on scroll
-  if (window.scrollY > 40) { nav.classList.add('scrolled'); }
-  else { nav.classList.remove('scrolled'); }
+  // Shrink on scroll & activate progressive top blur veil
+  if (window.scrollY > 40) {
+    nav.classList.add('scrolled');
+    if (topBlurVeil) topBlurVeil.classList.add('active');
+  } else {
+    nav.classList.remove('scrolled');
+    if (topBlurVeil) topBlurVeil.classList.remove('active');
+  }
 
   // Active section highlight
   let current = '';
