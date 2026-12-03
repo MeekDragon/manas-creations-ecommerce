@@ -4,23 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+@include('partials.favicon')
 <title>🛠️ @yield('title', 'Admin') — Manas Creations</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#C9A84C;--gold-light:#E8C97A;
   --dark:#0D0D0D;--dark2:#181818;--dark3:#242424;--dark4:#2E2E2E;
-  --glass:rgba(255,255,255,0.03);--glass-border:rgba(201,168,76,0.18);
+  --glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.12);
+  --apple-glass:rgba(22,21,19,0.62);--apple-specular:inset 0 1px 0 rgba(255,255,255,0.14);
+  --apple-shadow:0 12px 32px rgba(0,0,0,0.34);--apple-blur:blur(24px) saturate(180%);
   --text:#F0EDE6;--text-muted:#9C9080;--text-dim:#5A5248;
-  --radius:14px;--tr:0.3s cubic-bezier(.4,0,.2,1);
+  --radius:16px;--tr:0.3s cubic-bezier(.4,0,.2,1);
 }
 :root.light-mode{
   --dark:#F4F2EC;--dark2:#EAE6DF;--dark3:#FFFFFF;--dark4:#F8F7F4;
-  --glass:rgba(0,0,0,0.04);--glass-border:rgba(201,168,76,0.3);
+  --glass:rgba(255,255,255,0.52);--glass-border:rgba(255,255,255,0.78);
+  --apple-glass:rgba(255,255,255,0.68);--apple-specular:inset 0 1px 0 rgba(255,255,255,0.92);
+  --apple-shadow:0 12px 30px rgba(28,24,18,0.08);
   --text:#1C1A17;--text-muted:#6B655C;--text-dim:#8F887C;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;display:flex;height:100vh;overflow:hidden}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;display:flex;height:100vh;overflow:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50vw 45vh at 15% 20%,rgba(201,168,76,0.12),transparent 70%),radial-gradient(45vw 45vh at 85% 80%,rgba(232,201,122,0.09),transparent 70%)}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;border:none;outline:none;font-family:inherit}
 input,textarea,select{font-family:inherit}
@@ -34,9 +40,10 @@ input,textarea,select{font-family:inherit}
 ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 
 /* ── SIDEBAR ── */
-#adminSidebar{width:220px;flex-shrink:0;background:var(--dark2);border-right:1px solid var(--glass-border);display:flex;flex-direction:column;padding:0 0 24px}
-.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid var(--glass-border);margin-bottom:12px}
-.sidebar-logo-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--gold)}
+#adminSidebar{width:220px;flex-shrink:0;background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border-right:1px solid var(--glass-border);box-shadow:var(--apple-specular);display:flex;flex-direction:column;padding:0 0 24px}
+.sidebar-logo{padding:22px 18px 18px;border-bottom:1px solid var(--glass-border);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sidebar-logo-img{width:34px;height:34px;border-radius:9px;object-fit:cover;box-shadow:0 4px 12px rgba(201,168,76,0.28);border:1px solid rgba(201,168,76,0.35);flex-shrink:0}
+.sidebar-logo-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--gold);line-height:1.15}
 .sidebar-logo-sub{font-size:11px;color:var(--text-dim);margin-top:2px}
 .sidebar-nav{flex:1;padding:0 12px}
 .sidebar-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:13px;color:var(--text-muted);cursor:pointer;transition:var(--tr);margin-bottom:2px;text-decoration:none}
@@ -54,12 +61,13 @@ input,textarea,select{font-family:inherit}
 .admin-page-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:6px}
 .admin-page-sub{font-size:14px;color:var(--text-muted);margin-bottom:32px}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
-.stat-card{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;justify-content:space-between}
+.stat-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--glass-border);box-shadow:var(--apple-shadow),var(--apple-specular);border-radius:var(--radius);padding:20px 22px;display:flex;align-items:center;justify-content:space-between;transition:var(--tr)}
+.stat-card:hover{transform:translateY(-2px);border-color:rgba(201,168,76,0.35)}
 .stat-label{font-size:12px;color:var(--text-muted);margin-bottom:6px}
 .stat-value{font-size:28px;font-weight:700;color:var(--text)}
 .stat-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
 .dash-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-.dash-card{background:var(--dark3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px 24px}
+.dash-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--glass-border);box-shadow:var(--apple-shadow),var(--apple-specular);border-radius:var(--radius);padding:22px 24px}
 .dash-card-title{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
 .cat-item-dash{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--dark4);border-radius:8px;font-size:14px;margin-bottom:8px}
 .cat-item-count{background:rgba(201,168,76,.15);color:var(--gold);padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600}
@@ -128,8 +136,11 @@ input,textarea,select{font-family:inherit}
 <!-- ── SIDEBAR ── -->
 <div id="adminSidebar">
   <div class="sidebar-logo">
-    <div class="sidebar-logo-name">Manas Creations</div>
-    <div class="sidebar-logo-sub">Admin Panel</div>
+    <img src="/favicon-64x64.png?v=2" alt="Manas Creations" class="sidebar-logo-img">
+    <div>
+      <div class="sidebar-logo-name">Manas Creations</div>
+      <div class="sidebar-logo-sub">Admin Panel</div>
+    </div>
   </div>
   <nav class="sidebar-nav">
     <a href="{{ route('admin.dashboard') }}" class="sidebar-nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">

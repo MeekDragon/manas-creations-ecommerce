@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+@include('partials.favicon')
 <title>@yield('title', '✨ Premium Acrylic Products — Manas Creations')</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -11,21 +12,53 @@
   --gold:#C9A84C;--gold-light:#E8C97A;--gold-pale:#F5E9C8;
   --dark:#0D0D0D;--dark-rgb:13,13,13;
   --dark2:#181818;--dark3:#242424;--dark4:#2E2E2E;
-  --glass:rgba(255,255,255,0.03);--glass-border:rgba(201,168,76,0.18);
+  --glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.12);
+  --apple-glass:rgba(22,21,19,0.58);
+  --apple-glass-strong:rgba(20,19,17,0.74);
+  --apple-glass-pill:rgba(255,255,255,0.06);
+  --apple-glass-border:rgba(255,255,255,0.14);
+  --apple-glass-border-gold:rgba(201,168,76,0.34);
+  --apple-specular:inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(255,255,255,0.03);
+  --apple-shadow:0 14px 40px rgba(0,0,0,0.42), 0 2px 10px rgba(0,0,0,0.22);
+  --apple-blur:blur(26px) saturate(185%);
   --text:#F0EDE6;--text-rgb:240,237,230;
   --text-muted:#9C9080;--text-dim:#5A5248;
-  --radius:14px;--tr:0.3s cubic-bezier(.4,0,.2,1);
+  --radius:16px;--tr:0.3s cubic-bezier(.4,0,.2,1);
 }
 :root.light-mode{
   --dark:#F4F2EC;--dark-rgb:244,242,236;
   --dark2:#EAE6DF;--dark3:#FFFFFF;--dark4:#F8F7F4;
-  --glass:rgba(0,0,0,0.04);--glass-border:rgba(201,168,76,0.3);
+  --glass:rgba(255,255,255,0.48);--glass-border:rgba(201,168,76,0.28);
+  --apple-glass:rgba(255,255,255,0.62);
+  --apple-glass-strong:rgba(255,255,255,0.78);
+  --apple-glass-pill:rgba(255,255,255,0.55);
+  --apple-glass-border:rgba(255,255,255,0.82);
+  --apple-glass-border-gold:rgba(201,168,76,0.42);
+  --apple-specular:inset 0 1px 0 rgba(255,255,255,0.92), inset 0 -1px 0 rgba(201,168,76,0.08);
+  --apple-shadow:0 14px 38px rgba(28,24,18,0.09), 0 2px 10px rgba(28,24,18,0.05);
   --text:#1C1A17;--text-rgb:28,26,23;
   --text-muted:#6B655C;--text-dim:#8F887C;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;position:relative}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 12% 18%, rgba(201,168,76,0.12), transparent 70%),
+    radial-gradient(50vw 45vh at 88% 36%, rgba(232,201,122,0.09), transparent 72%),
+    radial-gradient(55vw 50vh at 45% 82%, rgba(201,168,76,0.08), transparent 72%);
+}
+:root.light-mode body::before{
+  background:
+    radial-gradient(65vw 55vh at 12% 16%, rgba(201,168,76,0.18), transparent 70%),
+    radial-gradient(55vw 50vh at 88% 34%, rgba(232,201,122,0.16), transparent 72%),
+    radial-gradient(55vw 50vh at 50% 82%, rgba(201,168,76,0.12), transparent 72%);
+}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;border:none;outline:none;font-family:inherit}
 input,textarea,select{font-family:inherit}
@@ -40,7 +73,7 @@ input,textarea,select{font-family:inherit}
 ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 
 /* ── TOAST ── */
-#toast{position:fixed;bottom:28px;right:28px;z-index:999;background:var(--dark3);border:1px solid var(--glass-border);border-left:3px solid var(--gold);border-radius:8px;padding:14px 20px;font-size:13px;color:var(--text);transform:translateY(80px);opacity:0;transition:var(--tr);max-width:300px;pointer-events:none}
+#toast{position:fixed;bottom:28px;right:28px;z-index:999;background:var(--apple-glass-strong);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--apple-glass-border);border-left:3px solid var(--gold);border-radius:14px;padding:14px 20px;font-size:13px;color:var(--text);box-shadow:var(--apple-shadow),var(--apple-specular);transform:translateY(80px);opacity:0;transition:var(--tr);max-width:300px;pointer-events:none}
 #toast.show{transform:translateY(0);opacity:1}
 #toast.error{border-left-color:#E24B4A}
 
