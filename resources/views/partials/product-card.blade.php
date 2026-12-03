@@ -14,7 +14,7 @@
 <div class="product-card" onclick="openProductModal({{ $product->id }}, this)">
   <div class="product-img-wrap" style="position:relative">
     @if($mainImg)
-      <img src="{{ str_starts_with($mainImg,'http') ? $mainImg : Storage::url($mainImg) }}" alt="{{ $product->name }}" loading="lazy">
+      <img src="{{ str_starts_with($mainImg,'http') ? $mainImg : Storage::url($mainImg) }}" alt="{{ $product->name }}" loading="lazy" decoding="async">
     @else
       <div class="product-img-placeholder">
         <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>

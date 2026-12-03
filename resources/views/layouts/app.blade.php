@@ -15,6 +15,7 @@
   --glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.12);
   --apple-glass:rgba(22,21,19,0.58);
   --apple-glass-strong:rgba(20,19,17,0.74);
+  --apple-card-bg:linear-gradient(155deg,rgba(32,30,27,0.92),rgba(20,19,17,0.88));
   --apple-glass-pill:rgba(255,255,255,0.06);
   --apple-glass-border:rgba(255,255,255,0.14);
   --apple-glass-border-gold:rgba(201,168,76,0.34);
@@ -31,6 +32,7 @@
   --glass:rgba(255,255,255,0.48);--glass-border:rgba(201,168,76,0.28);
   --apple-glass:rgba(255,255,255,0.62);
   --apple-glass-strong:rgba(255,255,255,0.78);
+  --apple-card-bg:linear-gradient(155deg,rgba(255,255,255,0.92),rgba(249,246,240,0.86));
   --apple-glass-pill:rgba(255,255,255,0.55);
   --apple-glass-border:rgba(255,255,255,0.82);
   --apple-glass-border-gold:rgba(201,168,76,0.42);

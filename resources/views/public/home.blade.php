@@ -150,26 +150,27 @@ html { scroll-behavior: smooth; }
 #categories{position:sticky;top:82px;z-index:90;background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);padding:16px 5%;border-top:1px solid var(--apple-glass-border);border-bottom:1px solid var(--apple-glass-border);box-shadow:0 8px 28px rgba(0,0,0,0.12), var(--apple-specular)}
 .cat-list{display:flex;gap:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .cat-list::-webkit-scrollbar{display:none}
-.cat-pill{flex-shrink:0;padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;border:1px solid var(--apple-glass-border);background:var(--apple-glass-pill);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--apple-specular);color:var(--text-muted);transition:all .32s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.cat-pill{flex-shrink:0;padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;border:1px solid var(--apple-glass-border);background:var(--apple-glass-pill);box-shadow:var(--apple-specular);color:var(--text-muted);transition:all .28s cubic-bezier(.22,1,.36,1);cursor:pointer}
 .cat-pill.active,.cat-pill:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0D0D0D;border-color:var(--gold);box-shadow:0 6px 20px rgba(201,168,76,0.32), inset 0 1px 0 rgba(255,255,255,0.45);transform:translateY(-1px)}
 
-/* ── PRODUCTS (Apple Frosted Cards) ── */
+/* ── PRODUCTS (Apple Liquid-Glass Styled Cards, Zero Scroll GPU Blur Stall) ── */
 #products-section{padding:72px 5%}
+.prod-section{contain:layout style}
 .products-section-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:32px;padding-bottom:16px;border-bottom:1px solid var(--apple-glass-border);display:flex;align-items:center;gap:12px}
 .products-section-title::before{content:'';width:4px;height:28px;background:linear-gradient(to bottom,var(--gold-light),var(--gold));border-radius:2px;display:inline-block}
 .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-bottom:60px}
-.product-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;overflow:hidden;transition:transform .42s cubic-bezier(.22,1,.36,1), box-shadow .42s ease, border-color .35s ease, opacity .55s cubic-bezier(.22,1,.36,1);cursor:pointer;position:relative;will-change:transform,opacity}
-.product-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,transparent 38%,transparent 100%);opacity:.45;transition:opacity .35s ease}
-.product-card:hover{transform:translateY(-7px) scale(1.01);border-color:var(--apple-glass-border-gold);box-shadow:0 24px 60px rgba(0,0,0,.32), 0 0 0 1px rgba(201,168,76,.18), var(--apple-specular)}
+.product-card{background:var(--apple-card-bg);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;overflow:hidden;contain:layout style;transition:transform .28s cubic-bezier(.22,1,.36,1), border-color .25s ease, opacity .28s cubic-bezier(.22,1,.36,1);cursor:pointer;position:relative}
+.product-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,0.14) 0%,transparent 38%,transparent 100%);opacity:.45;transition:opacity .25s ease}
+.product-card:hover{transform:translateY(-6px) scale(1.01);border-color:var(--apple-glass-border-gold)}
 .product-card:hover::after{opacity:.8}
 .product-card:active{transform:translateY(-2px) scale(0.985)}
 .product-img-wrap{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--dark3)}
-.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.product-card:hover .product-img-wrap img{transform:scale(1.06)}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.product-card:hover .product-img-wrap img{transform:scale(1.05)}
 .product-img-placeholder{width:100%;aspect-ratio:4/3;background:var(--dark3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-dim)}
 .product-body{padding:18px 20px 20px;position:relative;z-index:1}
 .product-badge{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block}
-.product-rating-pill{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--text);background:var(--apple-glass-pill);border:1px solid var(--apple-glass-border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:2px 8px;border-radius:999px}
+.product-rating-pill{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--text);background:var(--apple-glass-pill);border:1px solid var(--apple-glass-border);padding:2px 8px;border-radius:999px}
 .product-rating-count{color:var(--text-dim);font-weight:400;padding-left:4px;border-left:1px solid var(--apple-glass-border)}
 .product-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:6px;line-height:1.3}
 .product-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:14px}
@@ -177,14 +178,14 @@ html { scroll-behavior: smooth; }
 .product-actions{display:flex;gap:8px}
 .btn-enquire{flex:1;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0D0D0D;padding:10px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(201,168,76,0.25),inset 0 1px 0 rgba(255,255,255,0.4);transition:var(--tr);border:none;cursor:pointer}
 .btn-enquire:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,0.38)}
-.btn-whatsapp{width:40px;height:40px;border-radius:10px;background:rgba(37,211,102,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(37,211,102,.32);display:flex;align-items:center;justify-content:center;transition:var(--tr);flex-shrink:0}
+.btn-whatsapp{width:40px;height:40px;border-radius:10px;background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.32);display:flex;align-items:center;justify-content:center;transition:var(--tr);flex-shrink:0}
 .btn-whatsapp:hover{background:rgba(37,211,102,.26);transform:translateY(-1px)}
 
 /* ── WHY US ── */
 #why{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative}
 .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.feature-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:32px 28px;transition:transform .38s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease}
-.feature-card:hover{border-color:var(--apple-glass-border-gold);transform:translateY(-5px);box-shadow:0 22px 50px rgba(0,0,0,0.26), var(--apple-specular)}
+.feature-card{background:var(--apple-card-bg);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:32px 28px;transition:transform .3s cubic-bezier(.22,1,.36,1), border-color .25s ease}
+.feature-card:hover{border-color:var(--apple-glass-border-gold);transform:translateY(-5px)}
 .feature-icon{width:52px;height:52px;border-radius:14px;background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:22px}
 .feature-title{font-size:16px;font-weight:600;margin-bottom:8px}
 .feature-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
@@ -192,21 +193,21 @@ html { scroll-behavior: smooth; }
 /* ── CONTACT ── */
 #contact{padding-top:72px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:960px;margin:0 auto}
-.contact-info-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:28px}
+.contact-info-card{background:var(--apple-card-bg);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:28px}
 .contact-item{display:flex;gap:16px;align-items:flex-start}
 .contact-icon{width:44px;height:44px;border-radius:12px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.24);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
 .contact-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px}
 .contact-val{font-size:15px;color:var(--text);font-weight:500}
 .contact-val a{color:var(--gold);transition:opacity .2s}
 .contact-val a:hover{opacity:.75}
-.whatsapp-cta{display:flex;align-items:center;gap:12px;padding:16px 20px;background:rgba(37,211,102,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(37,211,102,.26);border-radius:12px;color:var(--text);font-size:14px;font-weight:500;transition:var(--tr)}
+.whatsapp-cta{display:flex;align-items:center;gap:12px;padding:16px 20px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.26);border-radius:12px;color:var(--text);font-size:14px;font-weight:500;transition:var(--tr)}
 .whatsapp-cta:hover{background:rgba(37,211,102,.18);transform:translateY(-1px)}
-.query-form-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:36px}
-.contact-map-card{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:var(--apple-blur);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:24px;text-align:center;color:var(--text-muted)}
+.query-form-card{background:var(--apple-card-bg);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:36px}
+.contact-map-card{background:var(--apple-card-bg);border:1px solid var(--apple-glass-border);box-shadow:var(--apple-shadow), var(--apple-specular);border-radius:20px;padding:24px;text-align:center;color:var(--text-muted)}
 .form-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:24px}
 .form-group{margin-bottom:18px}
 .form-group label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;font-weight:500}
-.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--apple-glass-pill);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--apple-glass-border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:14px;transition:border-color .2s, box-shadow .2s}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--apple-glass-pill);border:1px solid var(--apple-glass-border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:14px;transition:border-color .2s, box-shadow .2s}
 .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.16)}
 .form-group textarea{resize:vertical;min-height:110px}
 .form-group select option{background:var(--dark3);color:var(--text)}
@@ -215,7 +216,7 @@ html { scroll-behavior: smooth; }
 .field-error{font-size:12px;color:#E24B4A;margin-top:4px}
 
 /* ── FOOTER ── */
-footer{background:var(--apple-glass);backdrop-filter:var(--apple-blur);-webkit-backdrop-filter:blur(var(--apple-blur));border-top:1px solid var(--apple-glass-border);box-shadow:var(--apple-specular);padding:48px 5% 28px}
+footer{background:var(--apple-card-bg);border-top:1px solid var(--apple-glass-border);box-shadow:var(--apple-specular);padding:48px 5% 28px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
 .footer-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .footer-brand-logo{width:30px;height:30px;border-radius:8px;object-fit:cover;border:1px solid rgba(201,168,76,0.4)}
@@ -375,10 +376,10 @@ dialog#product-dialog::backdrop {
     }
 
     @keyframes scrollFlow {
-      0%   { opacity: 0.18; transform: translateY(34px) scale(0.96); }
-      18%  { opacity: 1;    transform: translateY(0) scale(1); }
-      82%  { opacity: 1;    transform: translateY(0) scale(1); }
-      100% { opacity: 0.22; transform: translateY(-28px) scale(0.97); }
+      0%   { opacity: 0.78; transform: translateY(16px) scale(0.985); }
+      15%  { opacity: 1;    transform: translateY(0) scale(1); }
+      85%  { opacity: 1;    transform: translateY(0) scale(1); }
+      100% { opacity: 0.82; transform: translateY(-14px) scale(0.99); }
     }
     .section-header,
     .products-section-title,
@@ -392,20 +393,19 @@ dialog#product-dialog::backdrop {
     }
   }
 
-  /* Bidirectional IntersectionObserver reveal (for product cards + non-view() browsers) */
+  /* Bidirectional IntersectionObserver reveal (instant & zero-stall on product cards) */
   .js-scroll-ready .scroll-reveal-item {
-    transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-                transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-                border-color 0.35s ease,
-                box-shadow 0.42s ease;
+    transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.25s ease;
   }
   .js-scroll-ready .scroll-reveal-item.reveal-from-below {
-    opacity: 0.08;
-    transform: translate3d(0, 26px, 0) scale(0.97);
+    opacity: 0.82;
+    transform: translate3d(0, 14px, 0) scale(0.985);
   }
   .js-scroll-ready .scroll-reveal-item.reveal-from-above {
-    opacity: 0.08;
-    transform: translate3d(0, -26px, 0) scale(0.97);
+    opacity: 0.82;
+    transform: translate3d(0, -14px, 0) scale(0.985);
   }
   .js-scroll-ready .scroll-reveal-item.reveal-in {
     opacity: 1;
@@ -1082,14 +1082,12 @@ function openQueryModal(pid, triggerEl = null) {
   }
 
   const targets = Array.from(document.querySelectorAll(selectorList.join(',')));
-  targets.forEach((el, idx) => {
+  targets.forEach((el) => {
     el.classList.add('scroll-reveal-item');
-    const colDelay = (idx % 4) * 45;
-    el.style.setProperty('--reveal-delay', `${colDelay}ms`);
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
+    if (rect.top < window.innerHeight + 180 && rect.bottom > -180) {
       el.classList.add('reveal-in');
-    } else if (rect.top >= window.innerHeight) {
+    } else if (rect.top >= window.innerHeight + 180) {
       el.classList.add('reveal-from-below');
     } else {
       el.classList.add('reveal-from-above');
@@ -1104,7 +1102,6 @@ function openQueryModal(pid, triggerEl = null) {
         el.classList.add('reveal-in');
       } else {
         el.classList.remove('reveal-in');
-        // Prepare element from the side it exited so scrolling back reverses smoothly
         if (entry.boundingClientRect.top > window.innerHeight * 0.5) {
           el.classList.remove('reveal-from-above');
           el.classList.add('reveal-from-below');
@@ -1119,8 +1116,8 @@ function openQueryModal(pid, triggerEl = null) {
       }
     });
   }, {
-    threshold: 0.08,
-    rootMargin: '40px 0px 40px 0px'
+    threshold: 0,
+    rootMargin: '180px 0px 180px 0px'
   });
 
   targets.forEach((el) => observer.observe(el));
