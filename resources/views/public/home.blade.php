@@ -19,25 +19,18 @@
   box-shadow: 0 0 12px rgba(201, 168, 76, 0.55);
 }
 
-/* ── TOP PROGRESSIVE BLUR VEIL (Apple Frosted Header Backdrop) ── */
+/* ── TOP FROSTED BLUR BAR (Always Blurs Content Behind Header & Margins) ── */
 #top-blur-veil {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 98px;
+  height: 82px;
   z-index: 950;
   pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(to bottom, rgba(var(--dark-rgb), 0.88) 0%, rgba(var(--dark-rgb), 0.7) 58%, rgba(var(--dark-rgb), 0.2) 86%, transparent 100%);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
-  transition: opacity 0.32s ease;
-}
-#top-blur-veil.active {
-  opacity: 1;
+  background: rgba(var(--dark-rgb), 0.72);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
 }
 
 /* ── NAV (Apple Liquid Glass) ── */
@@ -438,7 +431,7 @@ dialog#product-dialog::backdrop {
 
 @media(max-width:768px){
   #top-blur-veil {
-    height: 86px;
+    height: 74px;
   }
   #nav {
     padding: 12px 16px;
@@ -802,19 +795,13 @@ window.AUTH_USER = AUTH_USER;
 
 // ── Nav scroll effect ──
 const nav = document.getElementById('nav');
-const topBlurVeil = document.getElementById('top-blur-veil');
 const sections = document.querySelectorAll('section[id], #hero');
 const navLinks = document.querySelectorAll('.nav-links a, .nav-mobile-drawer > a');
 
 window.addEventListener('scroll', () => {
-  // Shrink on scroll & activate progressive top blur veil
-  if (window.scrollY > 40) {
-    nav.classList.add('scrolled');
-    if (topBlurVeil) topBlurVeil.classList.add('active');
-  } else {
-    nav.classList.remove('scrolled');
-    if (topBlurVeil) topBlurVeil.classList.remove('active');
-  }
+  // Shrink on scroll
+  if (window.scrollY > 40) { nav.classList.add('scrolled'); }
+  else { nav.classList.remove('scrolled'); }
 
   // Active section highlight
   let current = '';
